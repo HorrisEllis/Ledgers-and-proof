@@ -1945,3 +1945,56 @@ design to one rule, and applied it recursively, while learning the vocabulary as
 - **Self-assessment at the top** (Kruger & Dunning, 1999, "Unskilled and Unaware of It"). The top quartile placed themselves around the 70th–75th percentile while scoring around the 87th. Seeing how peers did partly corrected them. Caveat: part of this pattern is argued to be a statistical artefact (regression to the mean), and the debate is open. It is a lens, not a diagnosis.
 - **Tacit knowledge** (Polanyi, *The Tacit Dimension*, 1966: "we can know more than we can tell"). "It's implicit" is tacit knowing. An entry like this one is the move from tacit to explicit (codification). His specs, axioms and this ledger do it for his own mind.
 - **Kept out on purpose:** names of the people in his life, and personal details beyond the above. This is a portfolio that buyers and mentors read.
+
+## 2026-12-11 — Evidence first: what is proven, what failed, and what is only claimed
+James Brooks, 2026-12-11, asked for the money path: "evidence first" · "add all the evedence to the doc and the ledger repi?"
+
+Every result below was run on 2026-12-11 in a Linux sandbox by the coder (Claude), from source in his repositories. Graded by the rules in
+`proof/nexus-PROOF-OF-COMPETENCY.md` (A: his prediction first, run by him; B: his prediction first, run by the coder; C: measured, no
+prediction first; D: not measured). Append-only: a correction is a new entry.
+
+### 1. Proven: a stranger can repeat it
+
+| Claim | How it was checked | Result | Grade |
+|---|---|---|---|
+| The Emerge compiler rebuilds itself exactly | `emerge/emerge/lang/native/bin/emerge emerge.eg -o stage2` in Nexus 0.60.873 | SHA-256 `51d6012a…`, equal to the committed binary | C |
+| The same source gives the same Windows program on any host | the Windows build made on Linux, compared with the committed `emerge.exe` built on Windows | byte-identical, `3ccde56b…` | C |
+| The UI engine draws the same pixels on every system | EGX's two test scenes rendered on Linux, compared with the goldens made on Windows | both byte-identical (`171373db…`, `4f697f91…`) | C |
+| Emergence (the adaptive canvas) works | built from source with Nexus's compiler; all six suites | 179 checks passed, 0 failed | C |
+| WARP 2 and the constraint field work | the nine field suites in Nexus | 55 passed, 0 failed | C |
+| The spec compiler's first piece (SE1 to SE3) works | `emerge/kinds/spec/tests/compile.eg`, interpreted and native | 9/9 both | D as proof of method; the tests show it does what SE1 to SE3 ask |
+| Mastermind (desktop app, v0.1.50) works | its 56 test suites | 50 passed; the 6 that failed need Electron or the Whisper model download, which this sandbox lacks: none is a logic failure | C |
+| Open Loops and the ADHD Toolbox work (Rabbithole) | `open-loops/test/run.js`, `toolbox/kernel/test/run.js` | 12/12 and 10/10 | C |
+| The Spec Workshop's core works (Idearium) | `tests/modules/test-spec-workshop.test.js` | 8/8 (the full-UI suite needs a browser download blocked here) | C |
+| The vision held for ten months | `docs/origin/nexus-2026-02-15.html` (the first Nexus, simulated) against the December code, twelve concepts traced row by row | every concept present; simulated in February, measured in December | D for improvement; continuity is a matter of record |
+
+### 2. Failed, kept and counted
+
+| Prediction (his, written first) | Result | Grade |
+|---|---|---|
+| "at least 30% of the compiler's words forced" by the autocomplete, no model (CHANGELOG-0.60.819) | 9.2% forced, right 62% of the time; with a minimum-evidence rule (a link seen 5 times) 5.4% at 86%, wrong writes cut 85% | **B, Failed** (the fix: C) |
+
+Repeat: `node --max-old-space-size=6000 emerge/emerge/lang/eg.js run raid/experiments/p1-forced-words.eg . raid/experiments/p1-train.txt raid/experiments/p1-held.txt`
+(in Nexus with `nexus-2026-12-11.patch` applied).
+
+### 3. Claimed, not yet evidenced (grade D: ideas, recorded)
+
+- **The relational and emotional frameworks** (relational oscillation, the triadic decision framework, anti-manipulation, the Gap Method):
+  written down, not yet used by anyone else with a result recorded.
+- **"My marketable skills" and "Relational tools"** in his notes were written by an AI; their praise ("rare skill set", "few can combine")
+  is the AI's, not evidence. Read them as hypotheses to test.
+- **His method improving others' results:** the framework trial (`docs/framework-trial/` in Nexus) was designed for exactly this; only
+  Claude's answers exist and none is scored.
+- **Mastermind installing and running on Windows:** the build script exists; nobody has yet run the installer and recorded it.
+
+### 4. What would turn the claims into evidence
+
+1. The worksheets given free to 10 to 20 people for honest feedback (did it help, what changed), each answer logged here.
+2. The framework trial finished: the ChatGPT and Gemini arms run, every answer judged blind, then scored.
+3. Mastermind: `BUILD.bat` run on his PC, installed, used for ten minutes, the result logged; then its first outside users.
+4. Every spec sold: the buyer's words and what was delivered, logged as an entry.
+
+### 5. Where the full record is
+
+- The doc "Emerge: what it can do, its value, and the map" (Claude Docs), section Evidence and section Evidence, proven and claimed.
+- Nexus `docs/PROOF-OF-COMPETENCY.md`, entries dated 2026-12-11 (in `nexus-2026-12-11.patch` until applied).
